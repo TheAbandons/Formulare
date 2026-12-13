@@ -624,32 +624,19 @@ document.querySelectorAll(".form-btn").forEach(button => {
 
         const url = button.dataset.url;
 
-        /*
-         * Fenster direkt beim Klick öffnen.
-         * Dadurch wird der Popup-Blocker umgangen.
-         */
-
-        const neuesFenster = url
-            ? window.open("about:blank", "_blank")
-            : null;
-
-        if (neuesFenster) {
-            neuesFenster.opener = null;
-        }
-
+        // Zuerst Animation im aktuellen Tab starten
         overlay.classList.add("active");
 
+        // Nach 2,8 Sekunden Formular öffnen
         setTimeout(() => {
 
             overlay.classList.remove("active");
 
-            if (neuesFenster && !neuesFenster.closed) {
-                neuesFenster.location.replace(url);
-            } else if (url) {
-                /*
-                 * Falls der Browser das Fenster blockiert,
-                 * wird der Link im aktuellen Tab geöffnet.
-                 */
+            // Erst nach der Animation neuen Tab öffnen
+            const neuesFenster = window.open(url, "_blank");
+
+            // Falls der Popup-Blocker den Tab verhindert
+            if (!neuesFenster) {
                 window.location.href = url;
             }
 
