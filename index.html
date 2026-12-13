@@ -22,28 +22,38 @@ body{
     margin: 0;
     width: 100%;
     height: 100%;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     background-color: #000000;
     color: #b4a1db;
     font-family: Arial, sans-serif;
+
     border: 3px solid #0fbfbf;
     border-radius: 25px;
     overflow: hidden;
+
     position: relative;
 }
 
-/* ÄUSSERER HOLOGRAFISCHER RAHMEN */
+
+/* =========================================================
+   ROBUSTER ÄUSSERER HOLOGRAFISCHER RAHMEN
+   ========================================================= */
 
 .frame-outer {
     position: absolute;
+
     top: -3px;
     left: -3px;
     right: -3px;
     bottom: -3px;
+
     border: 3px solid transparent;
     border-radius: 25px;
+
     background:
         linear-gradient(#000000, #000000) padding-box,
         linear-gradient(
@@ -58,24 +68,39 @@ body{
             #37d9e7 88%,
             #0fbfbf 100%
         ) border-box;
-    background-size: 100% 100%, 300% 300%;
-    background-position: 0 0, 0% 50%;
+
+    background-size:
+        100% 100%,
+        300% 300%;
+
+    background-position:
+        0 0,
+        0% 50%;
+
     pointer-events: none;
+
     z-index: 1;
     box-shadow: inset 0 0 9px rgba(15,191,191,.65);
+
     animation: holoFrame 8s ease-in-out infinite;
 }
 
-/* INNERER HOLOGRAFISCHER RAHMEN */
+
+/* =========================================================
+   ROBUSTER INNERER HOLOGRAFISCHER RAHMEN
+   ========================================================= */
 
 .frame-inner {
     position: absolute;
+
     top: 6px;
     left: 6px;
     right: 6px;
     bottom: 6px;
+
     border: 2px solid transparent;
     border-radius: 18px;
+
     background:
         linear-gradient(#000000, #000000) padding-box,
         linear-gradient(
@@ -90,201 +115,228 @@ body{
             #37d9e7 88%,
             #0fbfbf 100%
         ) border-box;
-    background-size: 100% 100%, 300% 300%;
-    background-position: 0 0, 0% 50%;
+
+    background-size:
+        100% 100%,
+        300% 300%;
+
+    background-position:
+        0 0,
+        0% 50%;
+
     pointer-events: none;
+
     z-index: 2;
     box-shadow: 0 0 7px rgba(15,191,191,.65), inset 0 0 12px rgba(15,191,191,.38);
+
     animation: holoFrame 8s ease-in-out infinite;
 }
 
+
+/* =========================================================
+   HOLOGRAFISCHER RAHMEN
+   ========================================================= */
+
 @keyframes holoFrame {
-    0% { background-position: 0 0, 0% 50%; }
-    25% { background-position: 0 0, 50% 0%; }
-    50% { background-position: 0 0, 100% 50%; }
-    75% { background-position: 0 0, 50% 100%; }
-    100% { background-position: 0 0, 0% 50%; }
+
+    0% {
+        background-position:
+            0 0,
+            0% 50%;
+    }
+
+    25% {
+        background-position:
+            0 0,
+            50% 0%;
+    }
+
+    50% {
+        background-position:
+            0 0,
+            100% 50%;
+    }
+
+    75% {
+        background-position:
+            0 0,
+            50% 100%;
+    }
+
+    100% {
+        background-position:
+            0 0,
+            0% 50%;
+    }
 }
 
-/* INHALT */
 
-.textbox {
-    width: 80%;
-    max-width: 800px;
-    padding: 20px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    position: relative;
-    z-index: 3;
-}
+/* =========================================================
+   INHALT
+   ========================================================= */
 
-h3 {
-    font-size: 18px;
-    margin-bottom: 25px;
-}
+    .textbox {
+      width: 80%;
+      max-width: 800px;
+      padding: 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+    }
 
-ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-}
+    h3 {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
 
-li {
-    font-size: 1.0em;
-    margin-bottom: 15px;
-}
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
 
-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 12px;
-    border: 2px solid #0fbfbf;
-    border-radius: 10px;
-    font-size: 0.9em;
-    color: #65fff3;
-    text-decoration: none;
-    font-weight: bold;
-    box-shadow: 0 0 12px rgba(15,191,191,0.45);
-    transition: 0.3s ease;
-}
+    li {
+      font-size: 1.0em;
+      margin-bottom: 15px;
+    }
 
-button:hover {
-    color: #0fbfbf;
-    border-color: #48dddd;
-    box-shadow: 0 0 22px rgba(15,191,191,0.9);
-    transform: scale(1.03);
-}
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
 
-/* OVERLAY UND BRIEFKASTEN-ANIMATION */
+      padding: 8px 12px;
+      border: 2px solid #0fbfbf;
+      border-radius: 10px;
+      font-size: 0.9em;
 
-#overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.85);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    z-index: 4;
-}
+      color: #65fff3;
+      text-decoration: none;
+      font-weight: bold;
 
-#overlay.active {
-    opacity: 1;
-    pointer-events: all;
-}
+      box-shadow: 0 0 12px rgba(15,191,191,0.45);
+      transition: 0.3s ease;
+    }
 
-.scene {
-    position: relative;
-    width: 300px;
-    height: 300px;
-    text-align: center;
-}
+    button:hover {
+      color: #0fbfbf;
+      border-color: #48dddd;
+      box-shadow: 0 0 22px rgba(15,191,191,0.9);
+      transform: scale(1.03);
+    }
 
-.mailbox {
-    font-size: 4rem;
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-}
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 4;
+    }
 
-.letter {
-    font-size: 2rem;
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0;
-}
+    #overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
 
-#overlay.active .letter {
-    animation: flyToMailbox 1s ease forwards;
-    animation-delay: 1.6s;
-}
+    .scene {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      text-align: center;
+    }
 
-@keyframes flyToMailbox {
-    0% { top: 0; opacity: 0; transform: translateX(-50%) scale(.8); }
-    20% { opacity: 1; }
-    100% { top: 76%; opacity: 0; transform: translateX(-50%) scale(1.2); }
-}
+    .mailbox {
+      font-size: 4rem;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
 
-.paper {
-    position: absolute;
-    top: 26%;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #65fff3;
-    opacity: 0;
-    width: 100%;
-}
+    .letter {
+      font-size: 2rem;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+    }
 
-#overlay.active .paper {
-    animation: showPaper 0.5s forwards;
-    animation-delay: 0.2s;
-}
+    #overlay.active .letter {
+      animation: flyToMailbox 1s ease forwards;
+      animation-delay: 1.6s;
+    }
 
-@keyframes showPaper {
-    to { opacity: 1; transform: translateX(-50%) scale(1.05); }
-}
+    @keyframes flyToMailbox {
+      0%   { top: 0; opacity: 0; transform: translateX(-50%) scale(0.8); }
+      20%  { opacity: 1; }
+      100% { top: 220px; opacity: 0; transform: translateX(-50%) scale(1.2); }
+    }
 
-.stamp {
-    position: absolute;
-    top: 40%;
-    left: 50%;
-    transform: translateX(-50%) scale(2);
-    opacity: 0;
-    color: #9d4dff;
-    font-weight: bold;
-}
+    .paper {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #65fff3;
+      opacity: 0;
+    }
 
-#overlay.active .stamp {
-    animation: stamp 0.4s forwards;
-    animation-delay: 0.8s;
-}
+    #overlay.active .paper {
+      animation: showPaper 0.5s forwards;
+      animation-delay: 0.2s;
+    }
 
-@keyframes stamp {
-    0% { transform: translateX(-50%) scale(3) rotate(-20deg); opacity: 0; }
-    50% { opacity: 1; }
-    100% { transform: translateX(-50%) scale(1) rotate(0deg); opacity: 1; }
-}
+    @keyframes showPaper {
+      to { opacity: 1; transform: translateX(-50%) scale(1.05); }
+    }
 
-button {
-    font-family: inherit;
-    background: transparent;
-    cursor: pointer;
-}
+    .stamp {
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%) scale(2);
+      opacity: 0;
+      color: #9d4dff;
+      font-weight: bold;
+    }
 
-button:focus-visible {
-    outline: 2px solid #65fff3;
-    outline-offset: 3px;
-}
+    #overlay.active .stamp {
+      animation: stamp 0.4s forwards;
+      animation-delay: 0.8s;
+    }
 
-.textbox {
-    width: 100%;
-    max-height: 100%;
-    overflow-y: auto;
-    padding: 18px;
-}
+    @keyframes stamp {
+      0% { transform: translateX(-50%) scale(3) rotate(-20deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateX(-50%) scale(1) rotate(0deg); opacity: 1; }
+    }
 
-h3 { margin-top: 0; }
-li:last-child { margin-bottom: 0; }
 
-.scene {
-    height: min(300px, 85vh);
-    width: min(300px, 90vw);
-}
 
-.stamp { top: 40%; }
-
-/* GLITZER-CURSOR */
-
+    button { font-family: inherit; background: transparent; cursor: pointer; }
+    button:focus-visible { outline: 2px solid #65fff3; outline-offset: 3px; }
+    .textbox { width: 100%; max-height: 100%; overflow-y: auto; padding: 18px; }
+    h3 { margin-top: 0; }
+    li:last-child { margin-bottom: 0; }
+    .scene { height: min(300px, 85vh); width: min(300px, 90vw); }
+    .paper { top: 26%; width: 100%; }
+    .stamp { top: 40%; }
+    @keyframes flyToMailbox {
+      0% { top: 0; opacity: 0; transform: translateX(-50%) scale(.8); }
+      20% { opacity: 1; }
+      100% { top: 76%; opacity: 0; transform: translateX(-50%) scale(1.2); }
+    }
 .glitzer {
     position: fixed;
     left: 0;
@@ -310,7 +362,11 @@ li:last-child { margin-bottom: 0; }
         drop-shadow(0 0 10px var(--color))
         drop-shadow(0 0 18px var(--color-soft));
     mix-blend-mode: screen;
-    animation: cursorTrail var(--duration) cubic-bezier(.15,.55,.25,1) forwards;
+    animation:
+        cursorTrail
+        var(--duration)
+        cubic-bezier(.15,.55,.25,1)
+        forwards;
 }
 
 .glitzer::before,
@@ -390,48 +446,95 @@ li:last-child { margin-bottom: 0; }
         0 0 20px var(--color-soft),
         0 0 30px rgba(132, 56, 255, .20);
     mix-blend-mode: screen;
-    animation: staubTrail var(--duration) ease-out forwards;
+    animation:
+        staubTrail
+        var(--duration)
+        ease-out
+        forwards;
 }
 
 @keyframes cursorTrail {
     0% {
         opacity: 0;
-        transform: translate(-50%, -50%) translate(var(--sx), var(--sy)) scale(.18);
+        transform:
+            translate(-50%, -50%)
+            translate(var(--sx), var(--sy))
+            scale(.18);
     }
+
     10% {
         opacity: .95;
-        transform: translate(-50%, -50%) translate(var(--sx), var(--sy)) scale(1);
+        transform:
+            translate(-50%, -50%)
+            translate(var(--sx), var(--sy))
+            scale(1);
     }
+
     30% {
         opacity: .85;
-        transform: translate(-50%, -50%) translate(var(--mx), var(--my)) scale(.9);
+        transform:
+            translate(-50%, -50%)
+            translate(var(--mx), var(--my))
+            scale(.9);
     }
+
     60% {
         opacity: .48;
-        transform: translate(-50%, -50%) translate(var(--ex), var(--ey)) scale(.55);
+        transform:
+            translate(-50%, -50%)
+            translate(var(--ex), var(--ey))
+            scale(.55);
     }
+
     100% {
         opacity: 0;
-        transform: translate(-50%, -50%) translate(var(--ex), var(--ey)) scale(.08);
+        transform:
+            translate(-50%, -50%)
+            translate(var(--ex), var(--ey))
+            scale(.08);
     }
 }
 
 @keyframes staubTrail {
     0% {
         opacity: 0;
-        transform: translate(-50%, -50%) translate(0,0) scale(.2);
+        transform:
+            translate(-50%, -50%)
+            translate(0,0)
+            scale(.2);
     }
+
     20% {
         opacity: .8;
-        transform: translate(-50%, -50%) translate(calc(var(--dx) * .25), calc(var(--dy) * .25)) scale(1);
+        transform:
+            translate(-50%, -50%)
+            translate(
+                calc(var(--dx) * .25),
+                calc(var(--dy) * .25)
+            )
+            scale(1);
     }
+
     65% {
         opacity: .55;
-        transform: translate(-50%, -50%) translate(calc(var(--dx) * .65), calc(var(--dy) * .65)) scale(.8);
+        transform:
+            translate(-50%, -50%)
+            translate(
+                calc(var(--dx) * .65),
+                calc(var(--dy) * .65)
+            )
+            scale(.8);
     }
+
     100% {
         opacity: 0;
-        transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(.2);
+        transform:
+            translate(-50%, -50%)
+            translate(
+                var(--dx),
+                var(--dy)
+            )
+            scale(.2);
     }
 }
 
@@ -460,108 +563,92 @@ li:last-child { margin-bottom: 0; }
         0 0 28px #9d4dff,
         0 0 40px rgba(255,77,240,.45);
     mix-blend-mode: screen;
-    transform: translate(-50%, -50%) scale(0);
-    animation: flash .42s cubic-bezier(.2,.8,.2,1) forwards;
+    transform:
+        translate(-50%, -50%)
+        scale(0);
+    animation:
+        flash .42s
+        cubic-bezier(.2,.8,.2,1)
+        forwards;
 }
 
 @keyframes flash {
-    0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
-    15% { opacity: 1; transform: translate(-50%, -50%) scale(1.8); }
-    45% { opacity: .8; transform: translate(-50%, -50%) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -50%) scale(.15); }
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            scale(0);
+    }
+
+    15% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            scale(1.8);
+    }
+
+    45% {
+        opacity: .8;
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            scale(.15);
+    }
 }
 
-@media(prefers-reduced-motion:reduce) {
-    .glitzer,.staub,.klick-flash { display:none!important; }
-}
+
+
+@media(prefers-reduced-motion:reduce){.glitzer,.staub,.klick-flash{display:none!important}}
 
 </style>
 </head>
 <body>
+  <!-- ROBUSTER HOLO-RAHMEN -->
+  <div class="frame-outer"></div>
+  <div class="frame-inner"></div>
 
-<!-- HOLO-RAHMEN -->
-<div class="frame-outer"></div>
-<div class="frame-inner"></div>
-
-<div class="textbox">
+  <div class="textbox">
     <h3>Hier findest du die passenden Formulare für deine Anliegen rund um unsere Gilde!</h3>
 
     <ul>
-        <li>
-            <button type="button" class="form-btn"
-                data-url="https://sites.google.com/view/theabandons/formulare/kontaktformular">
-                📧 Kontaktformular
-            </button>
-        </li>
-
-        <li>
-            <button type="button" class="form-btn"
-                data-url="https://sites.google.com/view/theabandons/formulare/beschwerdeformular">
-                💬 Beschwerdeformular
-            </button>
-        </li>
-
-        <li>
-            <button type="button" class="form-btn"
-                data-url="https://sites.google.com/view/theabandons/formulare/bewerbungsformular">
-                👑 Bewerbungsformular
-            </button>
-        </li>
-
-        <li>
-            <button type="button" class="form-btn"
-                data-url="https://sites.google.com/view/theabandons/formulare/vorschlagsformular">
-                💡 Vorschlagsformular
-            </button>
-        </li>
+      <li><button type="button" class="form-btn">📧 Kontaktformular</button></li>
+      <li><button type="button" class="form-btn">💬 Beschwerdeformular</button></li>
+      <li><button type="button" class="form-btn">👑 Bewerbungsformular</button></li>
+      <li><button type="button" class="form-btn">💡 Vorschlagsformular</button></li>
     </ul>
-</div>
+  </div>
 
-<div id="overlay">
+  <div id="overlay">
     <div class="scene">
-        <div class="mailbox">📮</div>
-        <div class="letter">✉️</div>
-        <div class="paper">📄 Formular wird vorbereitet</div>
-        <div class="stamp">STEMPEL</div>
+      <div class="mailbox">📮</div>
+      <div class="letter">✉️</div>
+      <div class="paper">📄 Formular wird vorbereitet</div>
+      <div class="stamp">STEMPEL</div>
     </div>
-</div>
+  </div>
+
 
 <script>
 
 const overlay = document.getElementById("overlay");
-
 document.querySelectorAll(".form-btn").forEach(button => {
-    button.addEventListener("click", () => {
-        if (overlay.classList.contains("active")) return;
-
-        const url = button.dataset.url;
-
-        // Tab direkt beim Klick öffnen, damit Popup-Blocker
-        // die spätere Weiterleitung nicht blockieren.
-        const newTab = window.open("about:blank", "_blank");
-
-        overlay.classList.add("active");
-
-        setTimeout(() => {
-            if (newTab && url) {
-                newTab.location.href = url;
-            } else if (url) {
-                window.location.href = url;
-            }
-        }, 2800);
-
-        setTimeout(() => {
-            overlay.classList.remove("active");
-        }, 3000);
-    });
+  button.addEventListener("click", () => {
+    if (overlay.classList.contains("active")) return;
+    overlay.classList.add("active");
+    setTimeout(() => overlay.classList.remove("active"), 2800);
+  });
 });
-
 let letzteX = 0;
 let letzteY = 0;
 let letzterSpawn = 0;
 let aktiveGlitzer = 0;
 const MAX_GLITZER = 180;
-
 const EFFEKT_FARBEN = [
     { core: "#30e3ff", soft: "rgba(48, 227, 255, .55)" },
     { core: "#00ffd9", soft: "rgba(0, 255, 217, .45)" },
@@ -573,30 +660,58 @@ function zufallsFarbe() {
     return EFFEKT_FARBEN[Math.floor(Math.random() * EFFEKT_FARBEN.length)];
 }
 
-document.addEventListener("mousemove", function(event) {
-    erzeugeBewegungsEffekt(event.clientX, event.clientY);
-});
+document.addEventListener(
+    "mousemove",
+    function(event) {
+        erzeugeBewegungsEffekt(
+            event.clientX,
+            event.clientY
+        );
+    }
+);
 
-document.addEventListener("touchmove", function(event) {
-    if (!event.touches || !event.touches.length) return;
+document.addEventListener(
+    "touchmove",
+    function(event) {
+        if (!event.touches || !event.touches.length) {
+            return;
+        }
 
-    const touch = event.touches[0];
+        const touch = event.touches[0];
 
-    erzeugeBewegungsEffekt(touch.clientX, touch.clientY);
-}, { passive: true });
+        erzeugeBewegungsEffekt(
+            touch.clientX,
+            touch.clientY
+        );
+    },
+    {
+        passive: true
+    }
+);
 
-document.addEventListener("click", function(event) {
-    klickEffekt(event.clientX, event.clientY);
-});
+document.addEventListener(
+    "click",
+    function(event) {
+        klickEffekt(
+            event.clientX,
+            event.clientY
+        );
+    }
+);
 
 function erzeugeBewegungsEffekt(x, y) {
     const dx = x - letzteX;
     const dy = y - letzteY;
 
-    const entfernung = Math.sqrt(dx * dx + dy * dy);
+    const entfernung = Math.sqrt(
+        dx * dx + dy * dy
+    );
+
     const jetzt = performance.now();
 
-    if (entfernung < 2) return;
+    if (entfernung < 2) {
+        return;
+    }
 
     if (jetzt - letzterSpawn < 12) {
         letzteX = x;
@@ -616,27 +731,66 @@ function erzeugeBewegungsEffekt(x, y) {
     const trailX = x;
     const trailY = y;
 
-    createGlitzer(trailX, trailY, false, nx, ny);
+    createGlitzer(
+        trailX,
+        trailY,
+        false,
+        nx,
+        ny
+    );
 
     createStaub(trailX, trailY);
     createStaub(trailX, trailY);
-    createStaub(trailX - nx * 6, trailY - ny * 6);
-    createStaub(trailX - nx * 12, trailY - ny * 12);
-    createStaub(trailX - nx * 25, trailY - ny * 25);
-    createStaub(trailX - nx * 40, trailY - ny * 40);
+    createStaub(
+        trailX - nx * 6,
+        trailY - ny * 6
+    );
+    createStaub(
+        trailX - nx * 12,
+        trailY - ny * 12
+    );
+    createStaub(
+        trailX - nx * 25,
+        trailY - ny * 25
+    );
+    createStaub(
+        trailX - nx * 40,
+        trailY - ny * 40
+    );
 
     if (Math.random() > .68) {
-        createGlitzer(trailX, trailY, true, nx, ny);
+        createGlitzer(
+            trailX,
+            trailY,
+            true,
+            nx,
+            ny
+        );
     }
 
     if (entfernung > 15) {
         createStaub(trailX, trailY);
-        createStaub(trailX - nx * 15, trailY - ny * 15);
-        createStaub(trailX - nx * 30, trailY - ny * 30);
+
+        createStaub(
+            trailX - nx * 15,
+            trailY - ny * 15
+        );
+
+        createStaub(
+            trailX - nx * 30,
+            trailY - ny * 30
+        );
 
         if (entfernung > 28) {
-            createStaub(trailX - nx * 45, trailY - ny * 45);
-            createStaub(trailX - nx * 60, trailY - ny * 60);
+            createStaub(
+                trailX - nx * 45,
+                trailY - ny * 45
+            );
+
+            createStaub(
+                trailX - nx * 60,
+                trailY - ny * 60
+            );
         }
     }
 
@@ -645,48 +799,113 @@ function erzeugeBewegungsEffekt(x, y) {
     letzteY = y;
 }
 
-function createGlitzer(x, y, grosser = false, nx = 0, ny = 0) {
-    if (aktiveGlitzer >= MAX_GLITZER) return;
+function createGlitzer(
+    x,
+    y,
+    grosser = false,
+    nx = 0,
+    ny = 0
+) {
+    if (aktiveGlitzer >= MAX_GLITZER) {
+        return;
+    }
 
     const el = document.createElement("div");
-    el.className = grosser ? "glitzer long" : "glitzer";
+
+    el.className = grosser
+        ? "glitzer long"
+        : "glitzer";
 
     const farbe = zufallsFarbe();
     const color = farbe.core;
 
-    const size = grosser ? 10 + Math.random() * 5 : 4 + Math.random() * 4;
+    const size = grosser
+        ? 10 + Math.random() * 5
+        : 4 + Math.random() * 4;
 
-    el.style.setProperty("--color", color);
-    el.style.setProperty("--color-soft", farbe.soft);
-    el.style.setProperty("--size", size + "px");
+    el.style.setProperty(
+        "--color",
+        color
+    );
 
-    const seitlich = (Math.random() - .5) * 5;
+    el.style.setProperty(
+        "--color-soft",
+        farbe.soft
+    );
+
+    el.style.setProperty(
+        "--size",
+        size + "px"
+    );
+
+    const seitlich =
+        (Math.random() - .5) * 5;
+
     const px = -ny;
     const py = nx;
 
     const sx = px * seitlich;
     const sy = py * seitlich;
 
-    const mx = sx - nx * (16 + Math.random() * 16);
-    const my = sy - ny * (16 + Math.random() * 16);
+    const mx =
+        sx - nx * (16 + Math.random() * 16);
 
-    const ex = mx - nx * (32 + Math.random() * 35) + (Math.random() - .5) * 5;
-    const ey = my - ny * (32 + Math.random() * 35) + (Math.random() - .5) * 5;
+    const my =
+        sy - ny * (16 + Math.random() * 16);
 
-    el.style.setProperty("--sx", sx + "px");
-    el.style.setProperty("--sy", sy + "px");
-    el.style.setProperty("--mx", mx + "px");
-    el.style.setProperty("--my", my + "px");
-    el.style.setProperty("--ex", ex + "px");
-    el.style.setProperty("--ey", ey + "px");
+    const ex =
+        mx -
+        nx * (32 + Math.random() * 35) +
+        (Math.random() - .5) * 5;
 
-    const duration = 900 + Math.random() * 550;
-    el.style.setProperty("--duration", duration + "ms");
+    const ey =
+        my -
+        ny * (32 + Math.random() * 35) +
+        (Math.random() - .5) * 5;
+
+    el.style.setProperty(
+        "--sx",
+        sx + "px"
+    );
+
+    el.style.setProperty(
+        "--sy",
+        sy + "px"
+    );
+
+    el.style.setProperty(
+        "--mx",
+        mx + "px"
+    );
+
+    el.style.setProperty(
+        "--my",
+        my + "px"
+    );
+
+    el.style.setProperty(
+        "--ex",
+        ex + "px"
+    );
+
+    el.style.setProperty(
+        "--ey",
+        ey + "px"
+    );
+
+    const duration =
+        900 + Math.random() * 550;
+
+    el.style.setProperty(
+        "--duration",
+        duration + "ms"
+    );
 
     el.style.left = x + "px";
     el.style.top = y + "px";
 
     aktiveGlitzer++;
+
     document.body.appendChild(el);
 
     setTimeout(() => {
@@ -696,34 +915,73 @@ function createGlitzer(x, y, grosser = false, nx = 0, ny = 0) {
 }
 
 function createStaub(x, y) {
-    if (aktiveGlitzer >= MAX_GLITZER) return;
+    if (aktiveGlitzer >= MAX_GLITZER) {
+        return;
+    }
 
     const el = document.createElement("div");
+
     el.className = "staub";
 
     const farbe = zufallsFarbe();
     const color = farbe.core;
-    const size = 1.5 + Math.random() * 2.5;
 
-    el.style.setProperty("--color", color);
-    el.style.setProperty("--color-soft", farbe.soft);
-    el.style.setProperty("--staub-size", size + "px");
+    const size =
+        1.5 + Math.random() * 2.5;
 
-    const startX = (Math.random() - .5) * 20;
-    const startY = (Math.random() - .5) * 20;
-    const dx = (Math.random() - .5) * 48;
-    const dy = (Math.random() - .5) * 48;
+    el.style.setProperty(
+        "--color",
+        color
+    );
 
-    el.style.left = (x + startX) + "px";
-    el.style.top = (y + startY) + "px";
+    el.style.setProperty(
+        "--color-soft",
+        farbe.soft
+    );
 
-    el.style.setProperty("--dx", dx + "px");
-    el.style.setProperty("--dy", dy + "px");
+    el.style.setProperty(
+        "--staub-size",
+        size + "px"
+    );
 
-    const duration = 650 + Math.random() * 550;
-    el.style.setProperty("--duration", duration + "ms");
+    const startX =
+        (Math.random() - .5) * 20;
+
+    const startY =
+        (Math.random() - .5) * 20;
+
+    const dx =
+        (Math.random() - .5) * 48;
+
+    const dy =
+        (Math.random() - .5) * 48;
+
+    el.style.left =
+        (x + startX) + "px";
+
+    el.style.top =
+        (y + startY) + "px";
+
+    el.style.setProperty(
+        "--dx",
+        dx + "px"
+    );
+
+    el.style.setProperty(
+        "--dy",
+        dy + "px"
+    );
+
+    const duration =
+        650 + Math.random() * 550;
+
+    el.style.setProperty(
+        "--duration",
+        duration + "ms"
+    );
 
     aktiveGlitzer++;
+
     document.body.appendChild(el);
 
     setTimeout(() => {
@@ -733,19 +991,32 @@ function createStaub(x, y) {
 }
 
 function klickEffekt(x, y) {
-    const flash = document.createElement("div");
+    const flash =
+        document.createElement("div");
+
     flash.className = "klick-flash";
-    flash.style.left = x + "px";
-    flash.style.top = y + "px";
+
+    flash.style.left =
+        x + "px";
+
+    flash.style.top =
+        y + "px";
 
     document.body.appendChild(flash);
 
     for (let i = 0; i < 18; i++) {
-        createExplosionsGlitzer(x, y, Math.random() > .65);
+        createExplosionsGlitzer(
+            x,
+            y,
+            Math.random() > .65
+        );
     }
 
     for (let i = 0; i < 18; i++) {
-        createExplosionStaub(x, y);
+        createExplosionStaub(
+            x,
+            y
+        );
     }
 
     setTimeout(() => {
@@ -753,46 +1024,120 @@ function klickEffekt(x, y) {
     }, 500);
 }
 
-function createExplosionsGlitzer(x, y, grosser = false) {
-    if (aktiveGlitzer >= MAX_GLITZER) return;
+function createExplosionsGlitzer(
+    x,
+    y,
+    grosser = false
+) {
+    if (aktiveGlitzer >= MAX_GLITZER) {
+        return;
+    }
 
     const el = document.createElement("div");
-    el.className = grosser ? "glitzer long" : "glitzer";
+
+    el.className = grosser
+        ? "glitzer long"
+        : "glitzer";
 
     const farbe = zufallsFarbe();
     const color = farbe.core;
-    const size = grosser ? 13 + Math.random() * 8 : 7 + Math.random() * 7;
 
-    el.style.setProperty("--color", color);
-    el.style.setProperty("--color-soft", farbe.soft);
-    el.style.setProperty("--size", size + "px");
+    const size = grosser
+        ? 13 + Math.random() * 8
+        : 7 + Math.random() * 7;
 
-    const winkel = Math.random() * Math.PI * 2;
-    const distance = grosser ? 55 + Math.random() * 55 : 35 + Math.random() * 70;
+    el.style.setProperty(
+        "--color",
+        color
+    );
 
-    const sx = (Math.random() - .5) * 6;
-    const sy = (Math.random() - .5) * 6;
+    el.style.setProperty(
+        "--color-soft",
+        farbe.soft
+    );
 
-    const mx = Math.cos(winkel) * distance * .45;
-    const my = Math.sin(winkel) * distance * .45;
+    el.style.setProperty(
+        "--size",
+        size + "px"
+    );
 
-    const ex = Math.cos(winkel) * distance;
-    const ey = Math.sin(winkel) * distance;
+    const winkel =
+        Math.random() * Math.PI * 2;
 
-    el.style.setProperty("--sx", sx + "px");
-    el.style.setProperty("--sy", sy + "px");
-    el.style.setProperty("--mx", mx + "px");
-    el.style.setProperty("--my", my + "px");
-    el.style.setProperty("--ex", ex + "px");
-    el.style.setProperty("--ey", ey + "px");
+    const distance = grosser
+        ? 55 + Math.random() * 55
+        : 35 + Math.random() * 70;
 
-    const duration = 500 + Math.random() * 350;
-    el.style.setProperty("--duration", duration + "ms");
+    const sx =
+        (Math.random() - .5) * 6;
 
-    el.style.left = x + "px";
-    el.style.top = y + "px";
+    const sy =
+        (Math.random() - .5) * 6;
+
+    const mx =
+        Math.cos(winkel) *
+        distance *
+        .45;
+
+    const my =
+        Math.sin(winkel) *
+        distance *
+        .45;
+
+    const ex =
+        Math.cos(winkel) *
+        distance;
+
+    const ey =
+        Math.sin(winkel) *
+        distance;
+
+    el.style.setProperty(
+        "--sx",
+        sx + "px"
+    );
+
+    el.style.setProperty(
+        "--sy",
+        sy + "px"
+    );
+
+    el.style.setProperty(
+        "--mx",
+        mx + "px"
+    );
+
+    el.style.setProperty(
+        "--my",
+        my + "px"
+    );
+
+    el.style.setProperty(
+        "--ex",
+        ex + "px"
+    );
+
+    el.style.setProperty(
+        "--ey",
+        ey + "px"
+    );
+
+    const duration =
+        500 + Math.random() * 350;
+
+    el.style.setProperty(
+        "--duration",
+        duration + "ms"
+    );
+
+    el.style.left =
+        x + "px";
+
+    el.style.top =
+        y + "px";
 
     aktiveGlitzer++;
+
     document.body.appendChild(el);
 
     setTimeout(() => {
@@ -802,35 +1147,73 @@ function createExplosionsGlitzer(x, y, grosser = false) {
 }
 
 function createExplosionStaub(x, y) {
-    if (aktiveGlitzer >= MAX_GLITZER) return;
+    if (aktiveGlitzer >= MAX_GLITZER) {
+        return;
+    }
 
     const el = document.createElement("div");
+
     el.className = "staub";
 
     const farbe = zufallsFarbe();
     const color = farbe.core;
-    const size = 3 + Math.random() * 4;
 
-    el.style.setProperty("--color", color);
-    el.style.setProperty("--color-soft", farbe.soft);
-    el.style.setProperty("--staub-size", size + "px");
+    const size =
+        3 + Math.random() * 4;
 
-    const winkel = Math.random() * Math.PI * 2;
-    const distance = 35 + Math.random() * 75;
+    el.style.setProperty(
+        "--color",
+        color
+    );
 
-    const dx = Math.cos(winkel) * distance;
-    const dy = Math.sin(winkel) * distance;
+    el.style.setProperty(
+        "--color-soft",
+        farbe.soft
+    );
 
-    el.style.left = x + "px";
-    el.style.top = y + "px";
+    el.style.setProperty(
+        "--staub-size",
+        size + "px"
+    );
 
-    el.style.setProperty("--dx", dx + "px");
-    el.style.setProperty("--dy", dy + "px");
+    const winkel =
+        Math.random() * Math.PI * 2;
 
-    const duration = 450 + Math.random() * 400;
-    el.style.setProperty("--duration", duration + "ms");
+    const distance =
+        35 + Math.random() * 75;
+
+    const dx =
+        Math.cos(winkel) * distance;
+
+    const dy =
+        Math.sin(winkel) * distance;
+
+    el.style.left =
+        x + "px";
+
+    el.style.top =
+        y + "px";
+
+    el.style.setProperty(
+        "--dx",
+        dx + "px"
+    );
+
+    el.style.setProperty(
+        "--dy",
+        dy + "px"
+    );
+
+    const duration =
+        450 + Math.random() * 400;
+
+    el.style.setProperty(
+        "--duration",
+        duration + "ms"
+    );
 
     aktiveGlitzer++;
+
     document.body.appendChild(el);
 
     setTimeout(() => {
@@ -838,6 +1221,7 @@ function createExplosionStaub(x, y) {
         aktiveGlitzer--;
     }, duration + 60);
 }
+
 
 </script>
 </body>
